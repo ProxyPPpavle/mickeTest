@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <button class="load">Load Data</button>
+    <ul class="lista"></ul>
+    <p class="brojac"></p>
+</head>
+<body>
+    <script>
+        let lista = document.querySelector('.lista')
+        let load = document.querySelector('.load')
+        let brojac = document.querySelector('.brojac')
+
+        let objekti = document.querySelectorAll('.ppobj')
+
+
+        function myFilter(data, callback){
+            let res = []
+            data.forEach(element => {
+                let val = callback(element)
+                
+                if(val!=null && val!= undefined) 
+            
+                    res.push(val)
+            })
+            return res
+        }
+        load.addEventListener('click', async () => {
+            brojac.innerText = "..Loading"
+            const res = await fetch('http://localhost:3000/users')
+            if(!res.ok){
+                brojac.innerText = "Failed to fetch " + res.status
+                return
+            }
+            const data = await res.json()
+            const data2 = myFilter(data, function(ob){
+                if(ob.score>50) return ob
+            })
+
+            data2.forEach(element => {
+                 let li = document.createElement('li')
+                 li.className = 'ppobj'
+                li.innerText = element.name + " " + element.score
+                lista.appendChild(li)
+            });
+            brojac.innerText = data2.length
+        })
+    </script>
+</body>
+</html>

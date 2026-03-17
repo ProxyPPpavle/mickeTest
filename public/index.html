@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button class="dodaj">Add Number</button>
+    <button class="parni">Show Even</button>
+    <ul class="lista">
+
+    </ul>
+    <p class="zbir">0</p>
+
+    <script>
+        let dodaj = document.querySelector('.dodaj')
+        let parniShow = document.querySelector('.parni')
+
+        let lista = document.querySelector('.lista')
+        let zb = document.querySelector('.zbir')
+
+        let brojevi = document.querySelectorAll('.broj')
+
+        let imeklase = 'broj'
+
+        let nums = []
+
+        function showing(nums, callback){
+            let res = []
+            for(let i=0; i<nums.length; i++){
+                let val = callback(nums[i])
+                if(val!=null && val!=undefined){
+                    res.push(val)
+                }
+            }
+            return res
+        }
+
+        function izmena(nums){
+            brojevi = document.querySelectorAll('.broj')
+            var ind = 0
+            brojevi.forEach(element => {
+                if(ind<nums.length){
+                    console.log('aaa')
+                    element.innerText = nums[ind]
+                    element.innerHTML = nums[ind]
+                }else{
+                    element.remove()
+                }
+                ind++
+            });
+        }
+        console.log(dodaj, lista)
+        dodaj.addEventListener('click', () => {
+            let rndBroj = Math.floor( Math.random()*100)
+            nums.push(rndBroj)
+            let li = document.createElement('li')
+            li.className = imeklase
+            li.innerText = rndBroj
+            lista.appendChild(li)
+
+            zb.innerText = parseInt(zb.innerText) + 1
+
+        })
+        parniShow.addEventListener('click', () => {
+            let parni = showing(nums, function(n){
+                if(n%2==0) return n
+            })
+            izmena(parni)
+
+        })
+    </script>
+</body>
+</html>

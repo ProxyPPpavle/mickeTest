@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .template{
+            border: 1px solid black;
+            width: 200px;
+            display: flex;
+            justify-content: space-between;
+            padding: 5px;
+        }
+        .iks{
+            background-color: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" class="info">
+    <button class="add">Dodaj task</button>
+    <button class="delete">Delete Done</button>
+
+    <div class="template" style="display: none;">
+            <p class="naziv"></p>
+            <button class="iks">X</button>
+            <input type="checkbox" class="done">
+    </div>
+
+    <div class="holder">
+        
+    </div>
+    <script>
+        let add = document.querySelector('.add')
+        let info = document.querySelector('.info')
+        let holder = document.querySelector('.holder')
+        let template = document.querySelector('.template')
+
+        let deleteDone = document.querySelector('.delete')
+
+
+        
+        let list  = []
+        function myFilter(lista, callback){
+            let res = []
+            lista.forEach(element => {
+                let val = callback(element)
+                if(!val){
+                    res.push(element)
+                }else element.remove()
+            });
+            return res
+        }
+
+        deleteDone.addEventListener('click', ()=>{
+            
+            let res = myFilter(list, function(n){
+                let check = n.querySelector('.done')
+                console.log(check)
+                if(check.checked) return true
+                else return false
+            })
+            list = res
+        })
+        function iksovi(x){
+            x.addEventListener('click', () => {
+                x.parentNode.remove()
+            })
+        }
+
+        add.addEventListener('click' ,() => {
+            let newTemplate = template.cloneNode(true)
+            newTemplate.style.display = "block"
+            let naziv = newTemplate.querySelector('.naziv')
+            let iks = newTemplate.querySelector('.iks')
+            iksovi(iks)
+            naziv.innerText = info.value
+            list.push(newTemplate)
+            holder.appendChild(newTemplate)
+            
+        })
+        
+    </script>
+</body>
+</html>
